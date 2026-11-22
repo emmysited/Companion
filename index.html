@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Companion – Say it out loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#ffffff;--line:#ddd8cc;--text:#1b2230;--muted:#5a6475;--accent:#0f6b5e;--onaccent:#ffffff;--soft:#e3f1ee;--off:#ece9e1;--live:#2e9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--live:#5ad08a}}
+:root[data-theme="dark"]{--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--live:#5ad08a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-direction:column;gap:20px}
+.brand{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin:8px 0 10px;font-size:36px;line-height:1.1;font-weight:700}
+h2{margin:0 0 6px;font-size:20px}
+p{margin:0}
+.lead{font-size:16px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.live{border:2px solid var(--accent);background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--live);margin-right:8px}
+.opt{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font:inherit;cursor:pointer;min-height:58px}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.opt b{font-size:17px;white-space:nowrap}
+.opt:active{border-color:var(--accent)}
+.ghost{display:block;width:100%;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-weight:600;cursor:pointer;min-height:52px}
+.back{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;padding:0 0 12px;cursor:pointer;min-height:44px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.day{flex:0 0 auto;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer;min-height:52px;text-align:center}
+.day small{display:block;color:var(--muted);font-size:12px}
+.day[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.day[aria-pressed="true"] small{color:var(--onaccent)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:10px 4px;font:inherit;font-size:15px;cursor:pointer;min-height:50px}
+.slot small{display:block;font-size:11px;color:var(--muted)}
+.slot:disabled{background:var(--off);color:var(--muted);text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.slot:disabled small{text-decoration:none}
+.hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.row{margin:8px 0;color:var(--muted)}
+.row b{color:var(--text)}
+.join{display:block;text-align:center;margin-top:14px;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:600;font-size:17px;padding:15px;border-radius:12px}
+.trust{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.foot{font-size:13px;color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div class="brand">Companion</div>
+<h1>Say it out loud.</h1>
+<p class="lead">A private listening line. No face, no name, nothing recorded. I only listen.</p>
+</header>
+
+<div id="home" style="display:flex;flex-direction:column;gap:14px">
+<div class="card">
+<h2>How many minutes?</h2>
+<button class="opt" data-len="10" data-price="5,000" data-mode="book"><span>10 minutes<small>Something small</small></span><b>UGX 5,000</b></button>
+<button class="opt" data-len="20" data-price="10,000" data-mode="book"><span>20 minutes<small>Most popular</small></span><b>UGX 10,000</b></button>
+<button class="opt" data-len="30" data-price="15,000" data-mode="book"><span>30 minutes<small>Something heavy</small></span><b>UGX 15,000</b></button>
+</div>
+<div class="trust">
+<span>No names. No numbers. No sign-up.</span>
+<span>Nothing is recorded or written down.</span>
+<span>Pay with MTN MoMo. Your time starts when you join.</span>
+</div>
+</div>
+
+<div class="card" id="vmin" hidden>
+<button class="back" id="b1">← Back</button>
+<h2>How many minutes?</h2>
+<button class="opt" data-len="10" data-price="5,000" data-mode="book"><span>10 minutes<small>Something small</small></span><b>UGX 5,000</b></button>
+<button class="opt" data-len="20" data-price="10,000" data-mode="book"><span>20 minutes<small>Most popular</small></span><b>UGX 10,000</b></button>
+<button class="opt" data-len="30" data-price="15,000" data-mode="book"><span>30 minutes<small>Something heavy</small></span><b>UGX 15,000</b></button>
+</div>
+
+<div class="card" id="vtime" hidden>
+<button class="back" id="b2">← Change minutes</button>
+<h2 id="t2">Pick a day and time</h2>
+<div class="days" id="days"></div>
+<div class="slots" id="slots"></div>
+<p class="hint">Crossed-out times are booked, or are a short break after a session. Open daily 8:00 am to 10:00 pm.</p>
+</div>
+
+<div class="card" id="vpay" hidden>
+<button class="back" id="b3">← Back</button>
+<h2 id="ptitle">Pay, then talk</h2>
+<div class="row">Session: <b id="s-len"></b></div>
+<div class="row">When: <b id="s-time"></b></div>
+<div class="row">1. Dial <b>*165*3#</b></div>
+<div class="row">2. Enter merchant code <b>[YOUR CODE]</b></div>
+<div class="row">3. Pay <b id="s-price"></b> and confirm with your PIN</div>
+<div class="row" id="s-last"></div>
+<input type="text" id="proof" autocomplete="off" placeholder="Transaction ID from your MoMo SMS" style="width:100%;margin-top:6px;padding:14px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)">
+<p class="hint">Only the ID is sent. Not your name, and not your number.</p>
+<p class="hint" id="perr" style="color:#c0392b" hidden>Enter your transaction ID first.</p>
+<button class="join" id="sendproof" style="width:100%;border:0;cursor:pointer;font-family:inherit">Confirm my payment</button>
+</div>
+
+<div class="card" id="vsent" hidden>
+<h2>Payment sent for checking</h2>
+<p class="lead" style="font-size:15px">I’m checking your payment. Tap below and wait in the private room. I’ll let you in once it matches. If it asks for a name, type anything, like Guest.</p>
+<a class="join" href="#" id="joinbtn" target="_blank" rel="noopener">Join your private room</a>
+<p class="hint" id="pnote" hidden>Preview only: sending isn’t connected yet.</p>
+</div>
+
+<p class="foot">A listening line, not therapy or an emergency service. In danger? Call 0800 21 21 21 or 999.</p>
+</main>
+<script>
+(function(){
+var AVAILABLE_NOW=true;
+var OPEN=480,CLOSE=1320,BREAK=5,len=20,price='10,000',mode='now',dayIdx=0;
+/* No bookings yet. Real ones will come from the booking database. Each is [startMinute,endMinute]. */
+var DEMO=[[],[],[]];
+var days=[],now=new Date();
+for(var i=0;i<7;i++){days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));}
+var $=function(id){return document.getElementById(id);};
+var views=['home','vmin','vtime','vpay','vsent'];
+function show(id){for(var i=0;i<views.length;i++){$(views[i]).hidden=(views[i]!==id);}window.scrollTo(0,0);}
+
+function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am',h12=h%12===0?12:h%12;return h12+':'+(mm<10?'0':'')+mm+' '+ap;}
+function clash(t){var b=DEMO[dayIdx%3],r=0;for(var i=0;i<b.length;i++){if(t<b[i][1]&&t+len>b[i][0])return 1;if(t<b[i][1]+BREAK&&t+len+BREAK>b[i][0])r=2;}return r;}
+function renderDays(){var el=$('days');el.innerHTML='';days.forEach(function(d,i){var b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed',i===dayIdx?'true':'false');b.innerHTML=d.toLocaleDateString('en-GB',{weekday:'short'})+'<small>'+d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'})+'</small>';b.addEventListener('click',function(){dayIdx=i;renderDays();renderSlots();});el.appendChild(b);});}
+function renderSlots(){var el=$('slots');el.innerHTML='';var nowMin=now.getHours()*60+now.getMinutes()+15;for(var t=OPEN;t+len<=CLOSE;t+=len){(function(t){if(dayIdx===0&&t<nowMin){return;}var b=document.createElement('button');b.className='slot';var taken=clash(t);b.innerHTML=fmt(t)+'<small>'+(taken===1?'Booked':taken===2?'Unavailable':len+' min')+'</small>';b.disabled=taken>0;b.addEventListener('click',function(){showPay(days[dayIdx].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+fmt(t)+' to '+fmt(t+len));});el.appendChild(b);})(t);}}
+function showPay(when){$('s-len').textContent=len+' minutes';$('s-price').textContent='UGX '+price;$('s-time').textContent=when;$('ptitle').textContent=mode==='now'?'Pay, then talk now':'Pay, then talk at your time';$('s-last').innerHTML='4. Copy the transaction ID from your MoMo confirmation SMS and enter it below.';show('vpay');}
+var opts=document.querySelectorAll('.opt');
+for(var k=0;k<opts.length;k++){opts[k].addEventListener('click',function(){len=parseInt(this.getAttribute('data-len'),10);price=this.getAttribute('data-price');mode=this.getAttribute('data-mode');if(mode==='now'){showPay('Right now, for '+len+' minutes');}else{$('t2').textContent=len+' minutes: pick a day and time';renderDays();renderSlots();show('vtime');}});}
+
+$('b1').addEventListener('click',function(){show('home');});
+$('b2').addEventListener('click',function(){show('home');});
+$('b3').addEventListener('click',function(){if(mode==='now'){show('home');}else{show('vtime');}});
+var PROOF_URL='';
+var LINKS={10:'https://meet.jit.si/Companion-10-k7x4q9',20:'https://meet.jit.si/Companion-20-m3r8w2',30:'https://meet.jit.si/Companion-30-t5v9z6'};
+$('proof').addEventListener('change',function(){$('perr').hidden=true;});
+$('sendproof').addEventListener('click',function(){
+var f=$('proof').value.trim();
+if(f.length<4){$('perr').textContent='Enter your transaction ID first.';$('perr').hidden=false;return;}
+$('perr').hidden=true;
+var btn=$('sendproof');btn.disabled=true;btn.textContent='Sending…';
+var done=function(ok){btn.disabled=false;btn.textContent='Confirm my payment';if(ok){$('pnote').hidden=!!PROOF_URL;$('joinbtn').href=LINKS[len];show('vsent');}else{$('perr').textContent='Couldn’t send. Try again.';$('perr').hidden=false;}};
+if(!PROOF_URL){done(true);return;}
+var fd=new FormData();fd.append('txid',f);fd.append('caption',$('s-len').textContent+' | '+$('s-price').textContent+' | '+$('s-time').textContent);
+fetch(PROOF_URL,{method:'POST',body:fd}).then(function(r){done(r.ok);}).catch(function(){done(false);});
+});
+})();
+</script>
+</body>
+</html>
