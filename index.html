@@ -7,25 +7,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--card:#ffffff;--line:#ddd8cc;--text:#1b2230;--muted:#5a6475;--accent:#0f6b5e;--onaccent:#ffffff;--soft:#e3f1ee;--off:#ece9e1;--live:#2e9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--live:#5ad08a}}
-:root[data-theme="dark"]{--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--live:#5ad08a}
+:root{--bg:#f6f4ef;--card:#ffffff;--line:#ddd8cc;--text:#1b2230;--muted:#5a6475;--accent:#0f6b5e;--onaccent:#ffffff;--soft:#e3f1ee;--off:#ece9e1;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#12171f;--card:#1a212c;--line:#2b3544;--text:#eef1f6;--muted:#aab3c2;--accent:#8fd8cb;--onaccent:#0e1a18;--soft:#1f3a36;--off:#161c25;--err:#ff8a80}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 main{max-width:520px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-direction:column;gap:20px}
 .brand{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{margin:8px 0 10px;font-size:36px;line-height:1.1;font-weight:700}
-h2{margin:0 0 6px;font-size:20px}
+h2{margin:0 0 8px;font-size:20px}
 p{margin:0}
 .lead{font-size:16px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.live{border:2px solid var(--accent);background:var(--soft)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--live);margin-right:8px}
 .opt{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font:inherit;cursor:pointer;min-height:58px}
 .opt small{display:block;color:var(--muted);font-size:13px}
 .opt b{font-size:17px;white-space:nowrap}
 .opt:active{border-color:var(--accent)}
-.ghost{display:block;width:100%;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-weight:600;cursor:pointer;min-height:52px}
+.ghost{display:block;width:100%;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-weight:600;cursor:pointer;min-height:52px;margin-top:12px}
 .back{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;padding:0 0 12px;cursor:pointer;min-height:44px}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
 .day{flex:0 0 auto;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer;min-height:52px;text-align:center}
@@ -35,12 +33,16 @@ p{margin:0}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .slot{background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:10px 4px;font:inherit;font-size:15px;cursor:pointer;min-height:50px}
 .slot small{display:block;font-size:11px;color:var(--muted)}
+.slot:active{border-color:var(--accent)}
 .slot:disabled{background:var(--off);color:var(--muted);text-decoration:line-through;cursor:not-allowed;border-style:dashed}
 .slot:disabled small{text-decoration:none}
 .hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.err{margin-top:10px;font-size:14px;color:var(--err)}
 .row{margin:8px 0;color:var(--muted)}
 .row b{color:var(--text)}
-.join{display:block;text-align:center;margin-top:14px;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:600;font-size:17px;padding:15px;border-radius:12px}
+.join{display:block;text-align:center;margin-top:14px;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:600;font-size:17px;padding:15px;border-radius:12px;border:0;width:100%;cursor:pointer;font-family:inherit}
+.join:disabled{opacity:.6}
+.txt{width:100%;margin-top:6px;padding:14px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
 .trust{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .foot{font-size:13px;color:var(--muted);text-align:center}
 [hidden]{display:none!important}
@@ -58,23 +60,15 @@ p{margin:0}
 <div id="home" style="display:flex;flex-direction:column;gap:14px">
 <div class="card">
 <h2>How many minutes?</h2>
-<button class="opt" data-len="10" data-price="5,000" data-mode="book"><span>10 minutes<small>Something small</small></span><b>UGX 5,000</b></button>
-<button class="opt" data-len="20" data-price="10,000" data-mode="book"><span>20 minutes<small>Most popular</small></span><b>UGX 10,000</b></button>
-<button class="opt" data-len="30" data-price="15,000" data-mode="book"><span>30 minutes<small>Something heavy</small></span><b>UGX 15,000</b></button>
+<button class="opt" data-len="10" data-price="5,000"><span>10 minutes<small>Something small</small></span><b>UGX 5,000</b></button>
+<button class="opt" data-len="20" data-price="10,000"><span>20 minutes<small>Most popular</small></span><b>UGX 10,000</b></button>
+<button class="opt" data-len="30" data-price="15,000"><span>30 minutes<small>Something heavy</small></span><b>UGX 15,000</b></button>
 </div>
 <div class="trust">
 <span>No names. No numbers. No sign-up.</span>
 <span>Nothing is recorded or written down.</span>
 <span>Pay with MTN MoMo. Your time starts when you join.</span>
 </div>
-</div>
-
-<div class="card" id="vmin" hidden>
-<button class="back" id="b1">← Back</button>
-<h2>How many minutes?</h2>
-<button class="opt" data-len="10" data-price="5,000" data-mode="book"><span>10 minutes<small>Something small</small></span><b>UGX 5,000</b></button>
-<button class="opt" data-len="20" data-price="10,000" data-mode="book"><span>20 minutes<small>Most popular</small></span><b>UGX 10,000</b></button>
-<button class="opt" data-len="30" data-price="15,000" data-mode="book"><span>30 minutes<small>Something heavy</small></span><b>UGX 15,000</b></button>
 </div>
 
 <div class="card" id="vtime" hidden>
@@ -87,64 +81,77 @@ p{margin:0}
 
 <div class="card" id="vpay" hidden>
 <button class="back" id="b3">← Back</button>
-<h2 id="ptitle">Pay, then talk</h2>
+<h2>Pay, then confirm</h2>
 <div class="row">Session: <b id="s-len"></b></div>
 <div class="row">When: <b id="s-time"></b></div>
 <div class="row">1. Dial <b>*165*3#</b></div>
-<div class="row">2. Enter merchant code <b>[YOUR CODE]</b></div>
+<div class="row">2. Enter merchant code <b>22433440</b></div>
 <div class="row">3. Pay <b id="s-price"></b> and confirm with your PIN</div>
-<div class="row" id="s-last"></div>
-<input type="text" id="proof" autocomplete="off" placeholder="Transaction ID from your MoMo SMS" style="width:100%;margin-top:6px;padding:14px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)">
+<div class="row">4. Copy the transaction ID from your MoMo confirmation SMS and enter it below.</div>
+<input class="txt" type="text" id="proof" autocomplete="off" placeholder="Transaction ID from your MoMo SMS">
 <p class="hint">Only the ID is sent. Not your name, and not your number.</p>
-<p class="hint" id="perr" style="color:#c0392b" hidden>Enter your transaction ID first.</p>
-<button class="join" id="sendproof" style="width:100%;border:0;cursor:pointer;font-family:inherit">Confirm my payment</button>
+<p class="err" id="perr" hidden></p>
+<button class="join" id="sendproof">Confirm my payment</button>
 </div>
 
 <div class="card" id="vsent" hidden>
-<h2>Payment sent for checking</h2>
-<p class="lead" style="font-size:15px">I’m checking your payment. Tap below and wait in the private room. I’ll let you in once it matches. If it asks for a name, type anything, like Guest.</p>
-<a class="join" href="#" id="joinbtn" target="_blank" rel="noopener">Join your private room</a>
-<p class="hint" id="pnote" hidden>Preview only: sending isn’t connected yet.</p>
+<h2 id="wtitle">Checking your payment…</h2>
+<p class="lead" style="font-size:15px" id="wtext">Stay on this page. I’m comparing your transaction ID with my payment record. This usually takes a few minutes.</p>
+<p class="row" id="wwhen"></p>
+<a class="join" href="#" id="joinbtn" target="_blank" rel="noopener" hidden>Join your private room</a>
+<button class="ghost" id="retry" hidden>Try again</button>
+<button class="ghost" id="another" hidden>Book another session</button>
 </div>
 
 <p class="foot">A listening line, not therapy or an emergency service. In danger? Call 0800 21 21 21 or 999.</p>
 </main>
 <script>
 (function(){
-var AVAILABLE_NOW=true;
-var OPEN=480,CLOSE=1320,BREAK=5,len=20,price='10,000',mode='now',dayIdx=0;
-/* No bookings yet. Real ones will come from the booking database. Each is [startMinute,endMinute]. */
-var DEMO=[[],[],[]];
+var FN='https://roltpnfyiytutvkbfpqs.supabase.co/functions/v1/companion';
+var OPEN=480,CLOSE=1320,BREAK=5,len=10,price='5,000',dayIdx=0,chosen=null,bookings=[],timer=null,when='';
 var days=[],now=new Date();
 for(var i=0;i<7;i++){days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));}
 var $=function(id){return document.getElementById(id);};
-var views=['home','vmin','vtime','vpay','vsent'];
+var views=['home','vtime','vpay','vsent'];
 function show(id){for(var i=0;i<views.length;i++){$(views[i]).hidden=(views[i]!==id);}window.scrollTo(0,0);}
-
 function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am',h12=h%12===0?12:h%12;return h12+':'+(mm<10?'0':'')+mm+' '+ap;}
-function clash(t){var b=DEMO[dayIdx%3],r=0;for(var i=0;i<b.length;i++){if(t<b[i][1]&&t+len>b[i][0])return 1;if(t<b[i][1]+BREAK&&t+len+BREAK>b[i][0])r=2;}return r;}
+function api(body){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,status:r.status,j:j};});});}
+function store(v){try{if(v){localStorage.setItem('companion_req',JSON.stringify(v));}else{localStorage.removeItem('companion_req');}}catch(e){}}
+function stored(){try{return JSON.parse(localStorage.getItem('companion_req')||'null');}catch(e){return null;}}
+function loadBookings(){return api({action:'bookings',from:days[0].getTime(),to:days[6].getTime()+864e5}).then(function(r){bookings=(r.ok&&r.j.bookings)||[];}).catch(function(){bookings=[];});}
+function clash(t){var ds=days[dayIdx].getTime(),s=ds+t*60000,e=s+len*60000,bm=BREAK*60000,r=0;for(var i=0;i<bookings.length;i++){var b=bookings[i];if(s<b.e&&e>b.s)return 1;if(s<b.e+bm&&e+bm>b.s)r=2;}return r;}
 function renderDays(){var el=$('days');el.innerHTML='';days.forEach(function(d,i){var b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed',i===dayIdx?'true':'false');b.innerHTML=d.toLocaleDateString('en-GB',{weekday:'short'})+'<small>'+d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'})+'</small>';b.addEventListener('click',function(){dayIdx=i;renderDays();renderSlots();});el.appendChild(b);});}
-function renderSlots(){var el=$('slots');el.innerHTML='';var nowMin=now.getHours()*60+now.getMinutes()+15;for(var t=OPEN;t+len<=CLOSE;t+=len){(function(t){if(dayIdx===0&&t<nowMin){return;}var b=document.createElement('button');b.className='slot';var taken=clash(t);b.innerHTML=fmt(t)+'<small>'+(taken===1?'Booked':taken===2?'Unavailable':len+' min')+'</small>';b.disabled=taken>0;b.addEventListener('click',function(){showPay(days[dayIdx].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+fmt(t)+' to '+fmt(t+len));});el.appendChild(b);})(t);}}
-function showPay(when){$('s-len').textContent=len+' minutes';$('s-price').textContent='UGX '+price;$('s-time').textContent=when;$('ptitle').textContent=mode==='now'?'Pay, then talk now':'Pay, then talk at your time';$('s-last').innerHTML='4. Copy the transaction ID from your MoMo confirmation SMS and enter it below.';show('vpay');}
+function renderSlots(){var el=$('slots');el.innerHTML='';var nowMin=now.getHours()*60+now.getMinutes()+15;for(var t=OPEN;t+len<=CLOSE;t+=len){(function(t){if(dayIdx===0&&t<nowMin){return;}var b=document.createElement('button');b.className='slot';var c=clash(t);b.innerHTML=fmt(t)+'<small>'+(c===1?'Booked':c===2?'Unavailable':len+' min')+'</small>';b.disabled=c>0;b.addEventListener('click',function(){var ds=days[dayIdx].getTime();chosen={s:ds+t*60000,e:ds+(t+len)*60000};when=days[dayIdx].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+fmt(t)+' to '+fmt(t+len);$('s-len').textContent=len+' minutes';$('s-price').textContent='UGX '+price;$('s-time').textContent=when;$('perr').hidden=true;show('vpay');});el.appendChild(b);})(t);}}
+function stopPoll(){if(timer){clearInterval(timer);timer=null;}}
+function paint(j){
+var jb=$('joinbtn');
+if(j.status==='approved'){stopPoll();$('wtitle').textContent='Payment confirmed';$('wtext').textContent='At your session time, tap the button below and wait to be let in. If it asks for a name, type anything, like Guest.';jb.href=j.room_link;jb.hidden=false;$('retry').hidden=true;$('another').hidden=false;}
+else if(j.status==='rejected'){stopPoll();store(null);$('wtitle').textContent='Payment not found';$('wtext').textContent='I couldn’t match that transaction ID. Please check it and try again.';jb.hidden=true;$('retry').hidden=false;$('another').hidden=true;}
+else{$('wtitle').textContent='Checking your payment…';$('wtext').textContent='Stay on this page. I’m comparing your transaction ID with my payment record. This usually takes a few minutes.';jb.hidden=true;$('retry').hidden=true;$('another').hidden=true;}
+}
+function poll(id){api({action:'status',id:id}).then(function(r){if(r.status===404){stopPoll();store(null);show('home');return;}if(r.ok){paint(r.j);}}).catch(function(){});}
+function watch(id,label){$('wwhen').innerHTML='Session: <b></b>';$('wwhen').firstChild.nextSibling.textContent=label;paint({status:'waiting'});show('vsent');stopPoll();poll(id);timer=setInterval(function(){poll(id);},4000);}
 var opts=document.querySelectorAll('.opt');
-for(var k=0;k<opts.length;k++){opts[k].addEventListener('click',function(){len=parseInt(this.getAttribute('data-len'),10);price=this.getAttribute('data-price');mode=this.getAttribute('data-mode');if(mode==='now'){showPay('Right now, for '+len+' minutes');}else{$('t2').textContent=len+' minutes: pick a day and time';renderDays();renderSlots();show('vtime');}});}
-
-$('b1').addEventListener('click',function(){show('home');});
+for(var k=0;k<opts.length;k++){opts[k].addEventListener('click',function(){len=parseInt(this.getAttribute('data-len'),10);price=this.getAttribute('data-price');$('t2').textContent=len+' minutes: pick a day and time';loadBookings().then(function(){renderDays();renderSlots();show('vtime');});});}
 $('b2').addEventListener('click',function(){show('home');});
-$('b3').addEventListener('click',function(){if(mode==='now'){show('home');}else{show('vtime');}});
-var PROOF_URL='';
-var LINKS={10:'https://meet.jit.si/Companion-10-k7x4q9',20:'https://meet.jit.si/Companion-20-m3r8w2',30:'https://meet.jit.si/Companion-30-t5v9z6'};
-$('proof').addEventListener('change',function(){$('perr').hidden=true;});
+$('b3').addEventListener('click',function(){show('vtime');});
+$('retry').addEventListener('click',function(){show('vpay');});
+$('another').addEventListener('click',function(){stopPoll();store(null);show('home');});
+$('proof').addEventListener('input',function(){$('perr').hidden=true;});
 $('sendproof').addEventListener('click',function(){
-var f=$('proof').value.trim();
-if(f.length<4){$('perr').textContent='Enter your transaction ID first.';$('perr').hidden=false;return;}
-$('perr').hidden=true;
-var btn=$('sendproof');btn.disabled=true;btn.textContent='Sending…';
-var done=function(ok){btn.disabled=false;btn.textContent='Confirm my payment';if(ok){$('pnote').hidden=!!PROOF_URL;$('joinbtn').href=LINKS[len];show('vsent');}else{$('perr').textContent='Couldn’t send. Try again.';$('perr').hidden=false;}};
-if(!PROOF_URL){done(true);return;}
-var fd=new FormData();fd.append('txid',f);fd.append('caption',$('s-len').textContent+' | '+$('s-price').textContent+' | '+$('s-time').textContent);
-fetch(PROOF_URL,{method:'POST',body:fd}).then(function(r){done(r.ok);}).catch(function(){done(false);});
+var id=$('proof').value.trim(),btn=$('sendproof'),pe=$('perr');
+if(id.length<4){pe.textContent='Enter your transaction ID first.';pe.hidden=false;return;}
+pe.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+api({action:'submit',minutes:len,label:when,slot_start:new Date(chosen.s).toISOString(),slot_end:new Date(chosen.e).toISOString(),txid:id}).then(function(r){
+btn.disabled=false;btn.textContent='Confirm my payment';
+if(r.ok&&r.j.id){store({id:r.j.id,label:when});$('proof').value='';watch(r.j.id,when);}
+else if(r.status===409&&r.j.error==='used'){pe.textContent='That transaction ID has already been used.';pe.hidden=false;}
+else if(r.status===409){pe.textContent='That time was just taken. Please pick another.';pe.hidden=false;loadBookings().then(function(){renderSlots();});}
+else{pe.textContent='Couldn’t send. Please try again.';pe.hidden=false;}
+}).catch(function(){btn.disabled=false;btn.textContent='Confirm my payment';pe.textContent='Couldn’t send. Check your connection and try again.';pe.hidden=false;});
 });
+var saved=stored();
+if(saved&&saved.id){watch(saved.id,saved.label||'');}
 })();
 </script>
 </body>
